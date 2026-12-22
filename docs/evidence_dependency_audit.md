@@ -66,7 +66,7 @@ measurement rows and 220 group summaries. Ten four-seed groups contain sixty
 unique pairs; measurement rows are not independent paintings. The final report
 and saved notebook retain the complete execution sequence and validation history.
 
-The shared historical documentation-input discrepancy in D03 and D04 is retained in the [provenance-exception ledger](provenance_exceptions.md). Scientific output hashes were verified; the unavailable guide bytes are not replaced with a new claimed historical hash.
+The shared historical documentation-input discrepancy in D03 and D04 is retained in the [provenance-exception ledger](reproducibility.md#provenance-exceptions). Scientific output hashes were verified; the unavailable guide bytes are not replaced with a new claimed historical hash.
 
 ### D03 real-damage preparation closeout — 2026-11-15
 
@@ -190,7 +190,7 @@ No scientific measurement, original report, frozen manifest or archive was chang
 
 Current producer code, the N26 export source and stale four-method test fixtures
 are corrected. The N26 source edit is not represented as a historical rerun.
-The [compact exception ledger](provenance_exceptions.md),
+The [compact exception ledger](reproducibility.md#provenance-exceptions),
 [framework examples](framework_evidence_chain.md), README and methodology
 clarify anchor overlap, provenance and dataset validity. Manuscript restructuring
 and the manuscript claim-boundary sweep were excluded because no manuscript
@@ -199,8 +199,7 @@ operation was performed. Validation outcomes are linked from the errata.
 
 ### Regression repair following reporting errata — 2026-10-03
 
-The owner requested that all fixable regression/environment failures be resolved
-before the Zenodo metadata handoff. Pilot-50 count/version assertions now use the
+Pilot-50 count/version assertions now use the
 current Controlled-300 contracts. Mask selection tests verify the rule and tie
 breaks; the Gallery test checks actual notebook nonmutation. HINT's five function
 tests now execute under unittest discovery; test-only pytest/Playwright dependencies
@@ -230,7 +229,7 @@ Zenodo action is pending for these reporting corrections.
 
 ### Zenodo publication closeout — 2026-10-02
 
-The owner published Controlled-300 research artifacts **v1.0.0** at
+Controlled-300 research artifacts **v1.0.0** were published at
 [10.5281/zenodo.23092185](https://doi.org/10.5281/zenodo.23092185), with open access.
 The all-versions DOI is `10.5281/zenodo.23092184`. The archived source commit is
 `2378961a8accb2ecde610ed60428879e8f52a8a8`; later publication-status edits do not
@@ -375,7 +374,7 @@ discrepancies. They remain limitations, not passes. Availability checks do not
 establish performance budgets, exhaustive browser coverage, clean Linux
 reproduction or an independently attested server revision.
 
-The original nine-step plan was executed in eight batches at the owner's request,
+The original nine-step plan was executed in eight batches,
 combining final indexing/portability and completion/promotion. The frozen opening
 Markdown retains the original nine-step wording; the executed eight-batch sequence,
 run manifest and package appendix are authoritative. This minor descriptive lag
@@ -487,7 +486,7 @@ The two recorded artifact hashes and artifact-manifest hash match the saved
 bytes, and the recorded application/helper fingerprints show no subsequent drift.
 At this checkpoint, Batch 11 was intended to resolve those qualifications,
 verify the pinned Linux environment and record the hosted revision and URL.
-The owner-accepted closeout below explicitly discloses which targets remain
+The closeout below explicitly discloses which targets remain
 unmeasured; it does not retroactively turn them into measured passes.
 
 I explicitly selected the **existing scientific repository's `main`
@@ -523,14 +522,13 @@ The exact cause has not been established. The saved notebook has 66 cells and
 no saved error outputs; Batch 11 code cells 61–64 exactly match the supplied
 cells, and source text for cells 0–59 is unchanged from the preceding commit.
 Cell 60 contains Markdown cleanup, but that alone did not reconstruct the
-recorded digest. The owner explicitly accepted proceeding without rerunning.
+recorded digest. The closeout proceeded without a rerun.
 The manifest hash was not rewritten, and output artifact checksums still match.
 N36 must preserve this source-snapshot discrepancy as a provenance limitation,
 not claim that the final saved notebook exactly matches its execution snapshot.
 
 The accepted [Controlled-300 application](https://fhtw-painting-restoration-main.streamlit.app/)
-uses the existing repository's `main` branch. The owner tested its functionality
-and requested no further interactive sweep. The separate pilot app was not
+uses the existing repository's `main` branch. A manual functionality check completed this review. The separate pilot app was not
 renamed or redirected. Existing immutable HF bundles are reused; no new HF
 bundle is required for this closeout.
 
@@ -538,7 +536,7 @@ Availability checks succeeded in GitHub Actions runs
 [36858527530 (push)](https://github.com/Rahul-DS25M008/painting_restoration_eval/actions/runs/36858527530)
 and [36859028102 (workflow dispatch)](https://github.com/Rahul-DS25M008/painting_restoration_eval/actions/runs/36859028102).
 Both ran on `main` at `e2b54a695a99ace715adbaee8a7ff21f7a407780` and observed
-ready Foyer and Case Explorer states. The owner confirms the latter was the
+ready Foyer and Case Explorer states. The latter was reported as the
 scheduled Cloudflare invocation after retargeting its Worker to `main`.
 This is a repository/checker reference, not attestation of the server checkout.
 The 43.7-second checker duration includes stable-ready waits; it is not navigation

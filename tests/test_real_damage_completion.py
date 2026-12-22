@@ -44,7 +44,7 @@ class CompletionTests(unittest.TestCase):
             elif row["input_key"] == "implementation_guidelines":
                 # This is a constructed completion fixture, not a claim of
                 # recovering the unavailable historical guide bytes. Keep the
-                # actual research record untouched; see provenance_exceptions.md.
+                # actual research record untouched; see reproducibility.md#provenance-exceptions.
                 raw = b"Documentation-only completion test fixture.\n"
                 target.write_bytes(raw)
                 row["checksum"] = hashlib.sha256(raw).hexdigest()

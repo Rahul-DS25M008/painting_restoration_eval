@@ -3,7 +3,7 @@
 The numbered experiments and supplements D01–D04 are complete. Current entry
 points are the [notebook roadmap](final_notebook_roadmap.md),
 [methods](methodology_notes.md), [evidence audit](evidence_dependency_audit.md)
-and [provenance exceptions](provenance_exceptions.md).
+and [provenance exceptions](#provenance-exceptions).
 
 ## Reproducing a run
 
@@ -34,16 +34,29 @@ from independent expert assessment.
 Use the recorded publication manifests for GitHub/Hugging Face artifact retrieval.
 The Zenodo v1.0.0 release is an immutable Controlled-300 snapshot and excludes
 D03/D04. Later documentation and presentation changes do not rerun experiments
-or replace their historical validation results. The dated exception ledger
+or replace their historical validation results. The section below
 records known provenance limitations.
 
-Temporary work belongs in ignored local directories. Credentials, machine-local
-paths and conversational instructions are not research documentation. Refresh
-the project inventory after maintained files change. Current regression checks
-belong to the maintenance revision and must not be presented as the original
-notebook execution.
+Refresh the local inventory with `python tools/build_project_inventory.py --root . --hash-mode partial`
+after maintained files change. This refreshes the local CSV and its compact receipt. Keep the original
+producer manifests and published release intact.
 
-Dated checkpoint documents, executed notebooks and checksum-pinned research
-records retain their original wording and review metadata. They are archival
-records, not current operating instructions. Current documentation uses neutral
-research language; historical records are interpreted with the exception ledger.
+## Provenance exceptions
+
+| Record | Evidence and remaining limit |
+|---|---|
+| [N29 manifest](n35_n29_manifest_discrepancy.md) | The explanation and neighbour tables, 24 figures, report and validation table matched their recorded checksums. The later manifest digest could not be reconstructed. This limits packaging traceability. |
+| [N35 deployment](../outputs/35_dashboard_and_deployment_validation/reports/deployment_readiness.md) | The saved notebook differs from its recorded source hash. The exact executed source remains unresolved. [Four dependency warnings and ten unmeasured checks](../outputs/35_dashboard_and_deployment_validation/validation/dashboard_checks.csv) remain open, including environment, browser, performance and deployment qualifications. |
+| [N36 package](../outputs/36_supervisor_publication_reproducibility_package/reports/reproducibility_appendix.md) | The closeout recorded 859 passes, zero blockers and 16 warnings. The 16 include the 14 from N35 and both hash discrepancies above. An independent end-to-end rerun remains unverified. |
+| D03 and D04 | Both runs record the same unavailable workflow guide. The November investigation verified 31 D03 scientific files, the D03 index and all 14 D03 and 428 D04 artifact records. The remaining gap concerns the exact instructions available at execution. |
+
+The historical guide had SHA-256
+`112c94ce90599e119a812af491216f3b2ae6df4f56d81e0a22241472d4601e22`.
+The November 17 investigation found no match among 83 committed revisions checked
+with both LF and CRLF endings. The completion tests use a temporary documentation
+fixture. They cannot recover that input. See the [original investigation](https://github.com/Rahul-DS25M008/painting_restoration_eval/blob/a1e78ea39d46b7e7d5c13eea6944b17ab00d573c/docs/provenance_exceptions.md)
+for the scope of those checks.
+
+Use the [reporting corrections](errata/2026-10-03/README.md) with the historical
+N26, N33 and N36 tables. Updated export code does not establish that the revised
+notebook source was used for the original run.

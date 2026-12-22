@@ -1,19 +1,31 @@
 # Documentation and evidence guide
 
-Current scope, 17 November 2026: the numbered Controlled-300 pipeline, D01 method selection, D02 focused portrait audit, and D03/D04 physical-damage study are complete. The museum has eight principal rooms and two supplementary rooms. The expert survey remains optional and unexecuted.
+The numbered Controlled-300 pipeline, D01 method selection, D02 focused portrait audit, and D03/D04 physical-damage study are complete. The museum has eight principal rooms and two supplementary rooms. The expert survey remains optional and unexecuted.
 
 ## Current entry points
 
 | Need | Start here |
 |---|---|
 | Study scope, findings and live links | [Repository README](../README.md) |
+| Results and scientific checks | [Examples and sensitivity checks](framework_evidence_chain.md) · [Corrected tables](errata/2026-10-03/README.md) |
 | Methods and evaluated model settings | [Methodology](methodology_notes.md) · [Model audit](model_audit_notes.md) |
 | Notebook completion and source evidence | [Roadmap](final_notebook_roadmap.md) · [Evidence audit](evidence_dependency_audit.md) |
 | Literature and limits on citation use | [Literature catalog](literature_reference_log.md) |
-| Reproduction and known provenance gaps | [Reproducibility](reproducibility.md) · [Exceptions](provenance_exceptions.md) |
+| Reproduction and known provenance gaps | [Reproducibility](reproducibility.md) · [Provenance exceptions](reproducibility.md#provenance-exceptions) |
 | Learning and defence preparation | [39-chapter Academy](academy/README.md) · [Recorded revision Q&A](notebook_revision_and_defence_qa.md) |
 | Museum design and supplementary-room delivery | [Design index](dashboard_design_finalists/README.md) · [Physical-study validation](dashboard_design_finalists/physical_damage_study_validation.md) |
 | Supervisor snapshots and archive scope | [Supervisor guide](supervisor/README.md) · [Zenodo publication](zenodo_publication.md) · [Reporting errata](errata/2026-10-03/README.md) |
+| Deployment and history | [Availability checks](../tools/streamlit_scheduler/README.md) · [Archive index](archive/README.md) |
+
+## Which measurements belong together?
+
+| Question | Appropriate evidence |
+|---|---|
+| Which pipeline led a benchmark measure? | N21 case-weighted means across 2,320 damaged cases. Structural affinity additionally includes 300 controls. |
+| Do the pipelines differ across paintings? | Corrected N26 results using the same four canonical damage types on each of 300 paintings. |
+| What do PSNR and SSIM miss? | N13 and N14 scores on identical cases, plus N26 correlations. N28 separately compares MAE and SSIM with the broader framework. |
+| How do SD prompts compare? | The same 300 scratches in both N18 prompt arms. |
+| How should physical restorations be judged? | D04 preservation, boundary, variation and visual evidence. Physical images have no clean reference. |
 
 ## Supplementary reports
 

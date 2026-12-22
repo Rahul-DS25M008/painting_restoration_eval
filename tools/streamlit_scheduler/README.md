@@ -1,58 +1,25 @@
-# Independent Streamlit availability scheduler
+# Streamlit availability scheduler
 
-## Current target — 17 November 2026
+The Cloudflare Worker dispatches the [availability workflow](../../.github/workflows/streamlit-availability.yml)
+on `main`. GitHub Actions runs the [Playwright checker](../check_streamlit_availability.py)
+against the [production museum](https://fhtw-painting-restoration-main.streamlit.app/).
+The Cloudflare dashboard controls recurring dispatch. The 30-minute schedule
+continues until changed or disabled. Repository pushes alone do not update a
+dashboard-managed Worker or its secret.
 
-The production checker on `main` includes the Physical Damage Study and its Study
-Design entrance. The physical-room test deployment has been merged; the original
-test branch retains its own checker. Cloudflare scheduling continues indefinitely
-until its cron trigger is disabled. There is no fixed observation-period expiry.
+## Current monitoring
 
-For a token rotation with unchanged permissions, update the Worker's
-`GITHUB_TOKEN` secret, deploy the version containing it, and verify the next
-scheduled dispatch and its GitHub Actions result. GitHub repository secrets and
-application code do not need changing for that rotation. Historical dates below
-record earlier setup stages; the current production target supersedes them.
+- Open the foyer, check eight principal room links and a decoded image, and test the visitor dialog.
+- Open Case Explorer and verify five images and comparison controls.
+- Check the Study Design alcove and both supplementary entrances. Open Physical Damage, inspect the ten previews and five comparison images, then check detail, mask, enlargement, case switching, four seeds and prompt information.
+- Read the Actions summary to distinguish direct public access from a fallback pass. These checks cover selected interactions. Other pages and scientific outputs require separate verification.
 
+For token rotation with unchanged permissions, update the Worker's `GITHUB_TOKEN`
+secret, deploy the version containing it, then verify the next automatic
+dispatch and its GitHub Actions result. No repository token update is needed.
+See the [archive index](../../docs/archive/README.md) for the original migration and canary history.
 
-This small Cloudflare Worker replaces reliance on GitHub's native scheduled
-trigger, not the successful GitHub Actions browser check.
-
-Cloudflare Cron -> GitHub `workflow_dispatch` -> existing Playwright check ->
-rendered Streamlit dashboard (including its normal public wake-up button).
-
-No notebooks, scientific outputs, application UI or model inference are changed.
-This is best-effort availability maintenance, not a 24/7 uptime guarantee. It
-still depends on Cloudflare, GitHub runners, the token and Streamlit being available.
-
-Status as of 2026-09-04: three dispatched GitHub runs completed successfully
-(33864857726, 33865632846 and 33866417033). These verified the ten-minute test
-schedule. The owner subsequently changed Cloudflare to a 30-minute interval;
-that interval is owner-reported, not independently verified here. The repository
-now removes the canary and native GitHub schedule, retaining the dispatch workflow.
-
-## Controlled-300 target update — 2026-10-01
-
-The workflow on `main` now targets
-https://fhtw-painting-restoration-main.streamlit.app/. The checked-in Worker
-already sets `const REF = "main"`. The owner also changed the deployed Worker to
-`main` and confirmed a successful scheduled invocation. GitHub records successful
-push run [36858527530](https://github.com/Rahul-DS25M008/painting_restoration_eval/actions/runs/36858527530)
-and workflow-dispatch run [36859028102](https://github.com/Rahul-DS25M008/painting_restoration_eval/actions/runs/36859028102),
-both at `e2b54a695a99ace715adbaee8a7ff21f7a407780`. The latter's automatic
-Cloudflare attribution is owner-confirmed; GitHub verifies the dispatch event
-and successful result. No further branch migration is pending.
-A GitHub push does not update dashboard-managed Worker code. Its existing
-secret, cron interval and permissions remain unchanged. The Worker
-dispatches the workflow; the Python checker owns the app URL.
-
-The checker waits for the full-version Foyer, all eight room links and a decoded
-painting, opens/dismisses the visitor guide, then follows Case Explorer and
-requires five decoded evidence images plus its model/metric controls. It retains
-the public wake button, stable-ready interval and bounded timeout. It does not
-download reports, sweep all filters, compute science, or certify N35. Recurring
-visits remain best-effort, not an indefinite uptime guarantee.
-
-### Temporary direct-route fallback — 2026-11-03
+## Temporary direct-route fallback
 
 Every check first tries the normal public URL. If navigation or rendered readiness
 fails within a two-minute budget, it tries the same deployment at
@@ -60,7 +27,7 @@ https://fhtw-painting-restoration-main.streamlit.app/~/+/.
 Both routes share the existing ten-minute browser budget. Visible Streamlit
 application exceptions remain failures rather than being bypassed.
 
-The fallback must pass the same foyer, visitor-guide and Case Explorer checks.
+The fallback must pass the same room and interaction checks.
 A successful fallback makes the workflow pass, with a warning annotation and
 job summary explicitly stating that the public entry remains unavailable.
 JSON output records `fallback_used`, `primary_status`, `primary_error` and the
@@ -85,21 +52,10 @@ reloads per route, preserving successfully cached files and the overall deadline
 Unrelated analytics failures do not trigger reloads. A reload alone never counts
 as success: the actual dashboard and interaction checks must still pass.
 
-This addresses the observed Community Cloud loading-page problem without
-changing the dashboard, deployment URL, Cloudflare schedule or Worker. The
-temporary internal route is not a replacement for the published URL. Each run
-retries the public entry first, so normal checks resume automatically when it
-recovers. A green fallback run demonstrates app availability through that route,
-not recovery of public entry or guaranteed uptime.
-
-Changes to the workflow/checker/tests on `main` also trigger a one-off `push`
-verification. This does not add another periodic schedule. A successful push
-run proves Actions and the new target work; the next Cloudflare-triggered
-`workflow_dispatch` run separately verifies continuing scheduled dispatch.
-
-Retargeting this monitor does **not** redirect or rename the old public app.
-The `pilot-50-dashboard` branch and old Streamlit deployment are left intact;
-URL promotion is a separate owner-controlled step.
+The public URL is tried first on every run. A fallback pass confirms access
+through the alternate entry only. Workflow, checker, scheduler and selected
+physical-study changes on `main` also trigger a one-off check. To verify the
+recurring trigger, match the next Worker invocation with a `workflow_dispatch` run.
 
 ## Files
 
@@ -216,11 +172,10 @@ temporary schedule with:
 ```
 
 The current chosen interval is every 30 minutes: 48 checks per day. The example
-above fires at minutes 00 and 30 UTC. The owner reported the interval, not the
-dashboard's exact minute offset. The actual schedule is configured exclusively
+above fires at minutes 00 and 30 UTC. The exact minute offset depends on the deployed trigger. The actual schedule is configured exclusively
 in Cloudflare; this guide does not create or override it.
 
-For the planned later change to hourly checks, replace the Cloudflare trigger with
+To switch to hourly checks, replace the Cloudflare trigger with
 `0 * * * *` (24 checks per day). No GitHub workflow change or Worker-code redeploy
 is needed for a dashboard-only cron change. Update this guide when the operating
 interval changes so the documentation stays accurate. Vienna summer time is UTC+2;
@@ -229,25 +184,6 @@ winter is UTC+1. All cron times are UTC.
 Confirm there is exactly **one** Cloudflare cron trigger, then verify at least one
 automatic run after each interval change. No local deployment configuration is
 required for this dashboard-managed setup.
-
-### 7. Verified cleanup and retained execution workflow
-
-After three successful automatic test runs, the following cleanup was committed
-in `4e47ef0f` and `7a035468`:
-
-- The owner deleted `.github/workflows/schedule-canary.yml`.
-- The native `schedule:` block was removed from `.github/workflows/streamlit-availability.yml`.
-- `workflow_dispatch`, the job, its tests, permissions and concurrency remain intact.
-- The workflow comments now describe the Cloudflare trigger.
-- The unused local deployment configuration was deleted; scheduling is dashboard-only.
-
-The previously verified runs predate these cleanup commits. A subsequent successful
-Cloudflare-triggered run confirms operation against the cleaned-up workflow.
-
-**Do not delete or disable `streamlit-availability.yml`.** That would break this
-method. Existing workflow concurrency serializes runs; it does not deduplicate
-visits if multiple triggers fire. Keep the browser checker, its tests and this
-scheduler directory. Do not recreate the canary for normal operation.
 
 ## Maintenance and troubleshooting
 

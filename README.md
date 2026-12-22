@@ -3,7 +3,7 @@
 https://github.com/user-attachments/assets/b8f4f687-5af0-430b-b4f2-87c7ef6423a4
 
 
-**Museum Tour**: Explore eight principal rooms and two supplementary study rooms: the focused portrait audit and physically damaged paintings.
+**Museum tour** · Eight principal rooms, a focused portrait audit and a physical damage study.
 
 **A restoration can look convincing and still be wrong. How should we evaluate it?**
 
@@ -49,13 +49,13 @@ The results demonstrate why this additional evidence changes the conclusion. In 
 
 [Metric disagreement](outputs/21_multi_model_comparison/reports/multi_model_comparison.html) · [Metric/region ablation](outputs/28_metric_and_region_policy_ablation/reports/ablation_study.html)
 
-[Three traceable examples](docs/framework_evidence_chain.md) show the contribution directly: a classical-only LaMa/Telea tie separates under the richer policy; Telea's SSIM-leading `p009` small-loss restoration ranks last on LPIPS; and LaMa's `p002` large-loss restoration leads both, leaving the conclusion unchanged.
+**What do PSNR and SSIM miss?** In a supplementary comparison of 1,200 canonical damaged cases, content PSNR and crop SSIM selected the same method in 559 cases. Crop LPIPS favoured a different method in **208 of those 559 cases (37.2%)**. This measures disagreement, without identifying a preferred reconstruction for a human viewer. The original N28 comparison separately used masked MAE and crop SSIM. [Cases, definitions and verification](docs/framework_evidence_chain.md).
 
 ### RQ2 — How do the methods compare?
 
 **How do selected inpainting methods differ in restoration quality across controlled artificial damage conditions, and how consistent are these differences across the evaluated paintings?**
 
-**LaMa is the strongest overall evaluated pipeline in Controlled-300; Telea leads crop SSIM.** Across the 2,320 paired nonzero-damage cases, mean masked MAE is **14.83 for LaMa, 17.57 for Telea, 19.16 for HINT and 30.61 for Stable Diffusion**. HINT ranks second on crop LPIPS and local DINO correspondence, while Stable Diffusion ranks second on crop CLIP and DINOv2 similarity. The canonical painting-level analysis confirms differences between the four methods on all 11 saved anchors (1,200 canonical cases reduced to four-case medians for each of 300 equally weighted paintings; Friedman tests, all adjusted *q* < 10⁻¹³⁴), with Kendall's W from 0.69 to 0.82. The anchors include overlapping measurements, not 11 independent confirmations.
+**LaMa leads most reference measures and Telea leads crop SSIM.** Weighting each of the 2,320 paired nonzero-damage cases equally, mean masked MAE is **14.83 for LaMa, 17.57 for Telea, 19.16 for HINT and 30.61 for Stable Diffusion**. HINT ranks second on crop LPIPS and local DINO correspondence, while Stable Diffusion ranks second on crop CLIP and DINOv2 similarity. The canonical painting-level analysis finds differences among the four pipelines for each of the 11 saved anchors (1,200 canonical cases reduced to four-case medians for each of 300 equally weighted paintings; Friedman tests, all adjusted *q* < 10⁻¹³⁴), with Kendall's W from 0.69 to 0.82. The anchors include overlapping measurements, not 11 independent confirmations.
 
 The controlled stress tests also favour LaMa on pixel fidelity and placement stability. Across 35 paintings and seven damage levels from 2% to 20%, the median increase in masked MAE per ten percentage points of damage is **3.43 for LaMa, 4.68 for Telea, 5.20 for Stable Diffusion and 5.92 for HINT**. Across the 35-painting mask-placement experiment, the median within-painting/family MAE dispersion (MAD) is **0.92 for LaMa versus 2.35 for Stable Diffusion**; crop-LPIPS dispersion is **0.0037 versus 0.0159**, respectively. Thus, LaMa combines the strongest aggregate fidelity with comparatively low sensitivity to increased loss and changed mask placement, while the other methods' advantages are more metric-specific.
 
@@ -65,9 +65,9 @@ The controlled stress tests also favour LaMa on pixel fidelity and placement sta
 
 **How can repeated-candidate disagreement be used to characterize the stability of stochastic painting restorations, and how does it relate to other restoration-quality diagnostics?**
 
-**Repeated-candidate disagreement identifies both the amount and location of stochastic instability, and higher disagreement is associated with poorer restoration fidelity.** The study evaluates **1,025 four-seed Stable Diffusion groups**: 780 canonical prompt-specific groups and 245 damage-size groups. Each group provides six pairwise comparisons, supplemented by pixelwise variability maps. RGB dispersion measures changes in reconstructed colour and pixels; pairwise LPIPS, CLIP and DINOv2 distances measure changes in perceptual and feature content while keeping the case and prompt fixed.
+**Disagreement shows where reconstructions vary across seeds. Its association with reference error depends on the measurement and the damage being compared.** The study evaluates **1,025 four-seed Stable Diffusion groups**: 780 canonical prompt-specific groups and 245 damage-size groups. Each group provides six pairwise comparisons, supplemented by pixelwise variability maps. RGB dispersion measures changes in reconstructed colour and pixels; pairwise LPIPS, CLIP and DINOv2 distances measure changes in perceptual and feature content while keeping the case and prompt fixed.
 
-The painting-level canonical analysis quantifies the relationship to quality. For the generic prompt, **masked RGB variability correlates with masked reconstruction MAE at Spearman ρ = 0.513, while crop pairwise LPIPS correlates with reference-based crop LPIPS error at ρ = 0.586**. For the scratch-aware prompt, these associations rise to **0.622 and 0.713**, respectively (300 paintings per prompt; all four adjusted *q* < 10⁻²⁰). The correspondence is diagnostic-specific: generic-prompt LPIPS disagreement is associated with perceptual error but not masked MAE (ρ = −0.020, *q* = 0.731). Repeated outputs therefore add a distinct stability signal, with pixel variability tracking pixel error and perceptual variability tracking perceptual error most clearly.
+In the original generic-prompt analysis, masked RGB variation tracked masked MAE (Spearman ρ = 0.513) and pairwise crop LPIPS tracked reference crop LPIPS (ρ = 0.586). The generic arm includes four damage types for 60 paintings and scratches alone for the other 240. The scratch-aware arm includes scratches alone. On the **same 300 scratches**, the respective correlations are **0.625 and 0.718 for the generic prompt**, and **0.622 and 0.713 for the scratch-aware prompt**. The mixed sample cannot establish a prompt advantage. Generic-prompt LPIPS disagreement also showed little association with masked MAE in the original sample (ρ = −0.020). [Matched comparisons, intervals and seed sensitivity](docs/framework_evidence_chain.md#supplementary-checks-on-saved-measurements).
 
 [Saved RQ answers and source-row identities](outputs/36_supervisor_publication_reproducibility_package/data/key_findings.json) · [Final evidence tables](outputs/33_final_evaluation_report/data/thesis_tables.csv)
 
@@ -118,7 +118,7 @@ Consequently, Controlled-300 is an evaluation collection with **unverified pretr
 
 ### Method selection before the main comparison
 
-**D01 / Notebook 37** compared HINT and MAT on 12 paired cases before expansion. HINT led 96 of 108 case-level metric anchors; MAT led six, with six ties. HINT was selected and subsequently evaluated across all 2,620 eligible cases in N12A. The 24 D01 candidates remain separate selection evidence, not part of the main leaderboard. [Selection report](outputs/37_hint_mat_method_selection/reports/method_selection_report.html).
+**D01 / Notebook 37** compared HINT and MAT on 12 paired cases before expansion. HINT led 96 of 108 case-level metric anchors; MAT led six, with six ties. HINT was selected and subsequently evaluated across all 2,620 eligible cases in N12A. The 24 pilot candidates were kept separate, but the same five paintings occur in the benchmark. [Excluding these paintings for all four methods](docs/framework_evidence_chain.md#hint-selection-and-the-canonical-comparison) left their mean rank order unchanged on each of the 11 canonical measures. [Selection report](outputs/37_hint_mat_method_selection/reports/method_selection_report.html).
 
 ## Supplementary studies
 
@@ -134,7 +134,7 @@ The separate rendered-lightness analysis used 30 painting profiles and ten conte
 
 **D03** prepared ten photographs of physically damaged paintings, two per operational category, with recorded sources and reuse conditions, the existing 768-pixel preprocessing, reviewed repair masks and 512-pixel SD mask checks. The masks identify selected repair targets rather than every visible defect. Preparation passed **379/379 checks**.
 
-**D04** used the same Telea, LaMa, HINT and Stable Diffusion adapters to produce **40 primary restorations and 30 additional SD candidates**, forming ten four-seed groups. SD used targeted prompts for each painting. Evaluation combined case-level visual inspection, outside-mask preservation, boundary diagnostics, seed variability and ten saved controlled comparators. D04 passed **404/404 checks**.
+**D04** used the same Telea, LaMa, HINT and Stable Diffusion adapters to produce **40 primary restorations**. Ten primary SD results and 30 additional SD candidates form ten four-seed groups, each with a fixed painting-specific prompt. Evaluation combined case-level visual inspection, outside-mask preservation, boundary diagnostics, seed variability and ten saved controlled comparators. D04 passed **404/404 checks**.
 
 Stable Diffusion often produced visually coherent completions in the selected cases, but **there is no clean reference to establish recovery of the missing original content**. Visual observations are automated inspection with researcher review, not expert ratings. Outside-mask preservation is enforced by compositing; it is not evidence of better reconstruction inside the mask. Physical and controlled comparisons are descriptive, particularly because their SD prompts differ. The illustrated report retains both successful-looking repairs and visible flaws.
 
@@ -193,7 +193,7 @@ Compact records and code live in GitHub; bulk restoration/diagnostic evidence fo
 
 The 16 N36 nonpasses retain N35's four dependency warnings and ten unmeasured, owner-accepted qualifications, plus the N29 historical-manifest and N35 notebook-source discrepancies. Availability checks and owner acceptance do not establish exhaustive browser coverage, performance budgets, a fresh clean-Linux reproduction or an independently attested deployed-server revision. [Full closeout audit](docs/evidence_dependency_audit.md#n36-controlled-300-closeout--2026-10-01).
 
-The [compact provenance-exception ledger](docs/provenance_exceptions.md) separates what was checked from what remains uncertain. Zero blockers is an administrative closeout outcome, not independent scientific reproduction.
+See the [provenance exceptions](docs/reproducibility.md#provenance-exceptions) for the N29 and N35 discrepancies, the D03/D04 guide hash and the limits of independent reproduction. Earlier delivery records and review material are indexed in the [documentation archive](docs/archive/README.md).
 
 ## Run the dashboard locally
 
@@ -217,8 +217,8 @@ Dashboard use does not require a GPU. Lazy remote evidence needs network access.
 
 In the existing Python 3.12 experiment environment, install `requirements_test.txt`
 and run `python -m playwright install chromium`, then set `PYTHONPATH=src` and run
-`python -m unittest discover -s tests -v`. Run the six `tests/*.cjs` controller
-files with `node --test` too. These checks need the saved local evidence; a
+`python -m unittest discover -s tests -v`. Run the controller and scheduler checks in PowerShell with
+`node --test (Get-ChildItem tests/*.cjs).FullName tools/streamlit_scheduler/worker.test.mjs`. These checks need the saved local evidence; a
 dashboard-only installation is not the complete test environment. HINT functions
 are included in unittest discovery. See the [dated validation record](docs/errata/2026-10-03/validation.md)
 for executed results and the explicitly retired historical tests. Current

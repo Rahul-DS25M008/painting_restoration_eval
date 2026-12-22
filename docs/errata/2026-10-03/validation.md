@@ -38,8 +38,7 @@ $env:PYTHONPATH = Join-Path $PWD 'src'
 
 The first broad run during implementation reported 575 tests, eight failures,
 four errors and 28 skips. It was not green and is retained as a historical
-diagnostic, not the final acceptance result. The owner requested resolution
-before any Zenodo metadata handoff.
+diagnostic, not the final acceptance result. The follow-up preceded the Zenodo metadata update.
 
 The follow-up corrects validation code and its environment, not scientific data:
 
@@ -111,11 +110,8 @@ are not the accepted environment. Deployment `requirements.txt` and scientific
 package versions remain unchanged. This is dependency consistency, not a security
 audit or reconstruction of every historical notebook environment.
 
-Run each `tests/*.cjs` file with `node --test` as well. The local ignored logs
-are `.codex_tmp/review-final-full-tests.log`,
-`.codex_tmp/review-final-runtime-tests.log` and
-`.codex_tmp/review-repair-focused.log`. Historical N29/N35 provenance exceptions
-remain in [the exception ledger](../../provenance_exceptions.md); a successful
+Run each `tests/*.cjs` file with `node --test` as well. Historical N29/N35 provenance exceptions
+remain in [the exception ledger](../../reproducibility.md#provenance-exceptions); a successful
 current regression run cannot retrospectively establish executed notebook bytes.
 
 ## Inventory and Git

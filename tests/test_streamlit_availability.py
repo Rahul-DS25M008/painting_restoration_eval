@@ -153,10 +153,18 @@ class AvailabilityTests(unittest.TestCase):
             settle_seconds=0, poll_ms=25,
         )
 
+    def open_loaded_entry(self):
+        # These checks exercise a visible response. The separate navigation
+        # budget tests cover timeouts without racing Chromium's first render.
+        return availability.open_dashboard(
+            self.page, timeout_seconds=4, primary_timeout_seconds=2,
+            settle_seconds=0, poll_ms=25,
+        )
+
     def test_ready_primary_never_visits_fallback(self):
-        with patch.object(self.page, "goto", side_effect=lambda *a, **kw:
-                          self.page.set_content(READY_HTML)) as navigate:
-            result = self.open_entry()
+        self.page.set_content(READY_HTML)
+        with patch.object(self.page, "goto") as navigate:
+            result = self.open_loaded_entry()
         self.assertFalse(result["fallback_used"])
         self.assertEqual(result["primary_status"], "ready")
         self.assertEqual(result["url"], availability.APP_URL)
@@ -187,10 +195,10 @@ class AvailabilityTests(unittest.TestCase):
             self.assertTrue(self.open_entry()["fallback_used"])
 
     def test_application_error_is_not_hidden_by_fallback(self):
-        with patch.object(self.page, "goto", side_effect=lambda *a, **kw:
-                          self.page.set_content('<div data-testid="stException">Error</div>')) as navigate:
+        self.page.set_content('<div data-testid="stException">Error</div>')
+        with patch.object(self.page, "goto") as navigate:
             with self.assertRaisesRegex(RuntimeError, "Streamlit exception"):
-                self.open_entry()
+                self.open_loaded_entry()
         self.assertEqual(navigate.call_count, 1)
 
     def test_both_routes_stuck_fail(self):

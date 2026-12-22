@@ -6,8 +6,7 @@ The [2026-10-03 errata](errata/2026-10-03/README.md) corrects population labels,
 aggregation descriptions and SDXL scheduled/completed coverage. It supplies
 traceable replacement rows while preserving the archived files and all saved
 scientific numerical results. Cite the original DOI together with a commit-pinned
-errata link when using affected tables. The owner updated the public record's
-description on **3 October 2026**; the public API confirms the correction notice
+errata link when using affected tables. The public record was updated on **3 October 2026**. The public API confirms the correction notice
 and its link to commit `6d24c42e1cdf47f9b4d0a266cf171fa5dee0c9f2`.
 
 ## Published release
@@ -83,15 +82,15 @@ public-domain status remain unchanged. The published notes and
 `RIGHTS_AND_REUSE_NOTICE.txt` exclude third-party characters/franchise elements,
 including decorative Genshin Impact and Dune fan artwork and embedded copies,
 from those grants. No separate permission for those franchise elements was
-obtained; redistribution permission remains unresolved. The owner's publication
+obtained; redistribution permission remains unresolved. The publication
 decision and verified checksums are **not blanket rights clearance**.
 
 ### Genshin Impact policy guidance — 2026-10-07
 
-On 7 October 2026, the owner reported that Genshin Impact support referred him
+The 7 October 2026 review recorded a referral from Genshin Impact support
 to the [Legal FAQ](https://www.hoyolab.com/article/143107) and the
 [Overseas Fan-Made Merchandising Guide](https://www.hoyolab.com/article/381519),
-and supplied copies of both articles for review. This date records the review,
+based on copies of both articles. This date records the review,
 not a verified date of the support email. The copies are the basis for the
 assessment; the full email and any project-specific assurances were not supplied.
 
@@ -109,7 +108,7 @@ COGNOSPHERE or HoYoverse. These elements remain excluded from the author's
 MIT/CC BY grants, including embedded copies. This does not change the separate
 rights assessment for Dune or other third-party material.
 
-The owner approved documentation-only attribution: a small readable notice in
+The attribution appears in
 the repository README's Licensing section, the project LICENSE, and the
 decorative-portrait README. No notice was added to the dashboard or video;
 no image, room layout, runtime behavior or scientific evidence was changed.
@@ -117,12 +116,10 @@ Consequently, this update is not a claim that documentation-only attribution
 satisfies every policy requirement to place a notice on the works themselves.
 The portrait README checksum is reconciled separately, retaining its prior value.
 
-**Zenodo action pending:** append the paragraph below to the existing record's
-description, preserving the prior description, reporting errata, licence fields,
-DOI, version, files and checksums. Do not create a new version or rebuild/re-upload
-the archive. This metadata clarification does not insert notices into archived
-files. Once published, the metadata update can be verified separately; it is not
-recorded here as completed in advance.
+**Metadata updated on 7 October 2026.** The [public DOI metadata](https://api.datacite.org/dois/10.5281/zenodo.23092185)
+includes the attribution and rights clarification below alongside the October 3
+reporting corrections. This metadata change left the archived files and the
+release version unchanged.
 
 > Genshin Impact decorative elements are unofficial fan artwork. © All rights
 > reserved by COGNOSPHERE. Other properties belong to their respective owners.

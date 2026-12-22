@@ -18,7 +18,7 @@ portrait cases from 20 paintings.
 N35 closed with 519 passed checks, 14 warning nonpasses and zero blockers.
 N36 closed with 859 passed checks, 16 warning nonpasses and zero blockers.
 These disclosed limitations are retained in the [evidence audit](evidence_dependency_audit.md)
-and [provenance ledger](provenance_exceptions.md). Zenodo v1.0.0 is the immutable
+and [provenance ledger](reproducibility.md#provenance-exceptions). Zenodo v1.0.0 is the immutable
 Controlled-300 archive; later supplements and site changes do not alter it.
 
 ### Physical-damage supplement
@@ -30,8 +30,8 @@ Controlled-300 archive; later supplements and site changes do not alter it.
   approximately 2.02–7.83% of content; they are not exhaustive condition maps.
   The canonical handoff contains 34 files and 14 artifact records, with retained
   work/history files bringing the output tree to 111 files.
-- **D04:** 40 primary restorations and 30 additional SD candidates form ten
-  four-seed groups. The established model adapters and compositing rules are
+- **D04:** 40 primary restorations cover four methods. The ten primary SD
+  outputs and 30 additional SD candidates form ten four-seed groups. The established model adapters and compositing rules are
   reused. SD uses a targeted prompt for each painting, fixed across seeds
   2026–2029; seed 2026 is primary. All 404 checks passed, with 428 registered
   artifact records, 46 report figures and 161 source-checked numerical claims.

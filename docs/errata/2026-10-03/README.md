@@ -84,7 +84,7 @@ against N12's candidate table. No SDXL status or measurement has changed.
   ten distinct scalar quantities**, because masked MAE and mean masked spatial
   error are equivalent scalars. Telea leads crop SSIM. Distinct quantities can
   still correlate; this is not a new ranking analysis or independent voting.
-- The [provenance-exception ledger](../../provenance_exceptions.md) retains the
+- The [provenance-exception ledger](../../reproducibility.md#provenance-exceptions) retains the
   N29 manifest discrepancy, N35 source mismatch and deployment warnings, and
   the limited reproduction scope of N36. None is silently closed here.
 - The [framework evidence chain](../../framework_evidence_chain.md) gives an
@@ -132,8 +132,8 @@ results. It does not update the frozen manifests or published release.
 
 The completed check outcomes are recorded in [validation.md](validation.md).
 The corrections and regression repairs are public in GitHub commit
-`6d24c42e1cdf47f9b4d0a266cf171fa5dee0c9f2`. On **3 October 2026**, the owner
-updated the existing Zenodo description to link to this exact errata revision.
+`6d24c42e1cdf47f9b4d0a266cf171fa5dee0c9f2`. On **3 October 2026**, the Zenodo description
+was updated to link to this exact errata revision.
 The public API and linked GitHub document were checked: the notice is present,
 the link is accessible, and the DOI, version and all 15 file identities remain
 unchanged. See the [publication closeout](../../zenodo_publication.md) for the

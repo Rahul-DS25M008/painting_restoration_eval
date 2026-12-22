@@ -286,7 +286,10 @@ a fixed case, prompt and configuration:
 The transparent disagreement components include per-pixel RGB standard deviation, pairwise
 RGB MAE/RMSE, LPIPS distance and CLIP/DINOv2 cosine distance. N18 also joins
 reference, perceptual, feature, texture, colour and seam evidence into a
-780-row association-ready table. It does not fit confidence calibration, compute
+780-row association-ready table. Generic-prompt associations include 480
+groups across 300 paintings. The scratch-aware arm includes 300 scratches only.
+Use [like-for-like scratches](framework_evidence_chain.md#rq3-and-comparable-prompt-groups)
+when discussing differences between prompt arms. It does not fit confidence calibration, compute
 a combined uncertainty index, or use later computational flags as ground truth.
 
 N19 stores raw numeric maps and visual overlays for N18's 780 groups; N22 owns
@@ -309,8 +312,9 @@ N21's overall summaries average applicable paired case-level rows. They are
 case-weighted descriptions of the evaluated benchmark mixture, not equal-weight
 painting averages: paintings included in extension experiments contribute more
 cases. N26's painting-level inferential analyses are separate and must not be
-presented as the same estimator. No new equal-painting sensitivity analysis was
-performed for this documentation correction.
+presented as the same estimator. The [supplementary checks](framework_evidence_chain.md#supplementary-checks-on-saved-measurements)
+use existing scores to examine H1, the D01 selection overlap, SD seed choice and
+matched scratches. These descriptive checks were conducted after the original analysis.
 
 N26's eleven Friedman tests and 66 paired-model contrasts use only
 `canonical_missing_region`: 1,200 nonzero cases (300 paintings, each with
@@ -320,6 +324,13 @@ within each painting. These form 300 equally weighted painting blocks, with
 one observation per method per block. The four methods are Telea, LaMa, HINT
 and primary generic-prompt Stable Diffusion (seed 2026). Identity controls,
 extension cases, other prompts, repeated seeds and SDXL are excluded.
+
+The paired contrast uses the difference between two methods' direction-adjusted
+painting medians. A positive value favours the first method. The reported estimate
+and its bootstrap interval describe the **median paired difference**. The sign-flip
+test uses the **mean paired difference** as its statistic. Report these separately.
+The saved p-value cannot be interpreted as a test of the median. The omnibus
+Friedman test detects differences among methods without identifying which pairs differ.
 
 The 44 quality/runtime associations use a different population: 2,320 nonzero
 cases across canonical damage (1,200), damage-size sensitivity (245), mask
@@ -381,7 +392,7 @@ run restoration inference or recompute scientific metrics.
 Notebook 36 completed a checksum-verified supervisor and reproducibility package:
 123 package files (35.04 MiB), 115 byte-preserved copies, eight generated package
 files, 38 upstream manifests and a 693-row delivery/omission index. The original
-nine-step plan was delivered in eight batches at the owner's request.
+nine-step plan was delivered in eight batches.
 It copies a bounded review set and indexes larger collections; it is not a full
 repository clone. Historical notebook manifests and package snapshots describe
 the versions actually executed or packaged and are not rewritten after later
@@ -396,7 +407,7 @@ revisions, hardware and CUDA information. See the
 
 These records support traceability and reproduction; independent end-to-end
 reproduction has not been demonstrated. The N29 historical-manifest and N35
-notebook-source discrepancies remain unresolved, as do the shared D03/D04 historical documentation-input discrepancy and the disclosed unmeasured deployment qualifications. See the [provenance ledger](provenance_exceptions.md). Documentation updates neither change those hashes
+notebook-source discrepancies remain unresolved, as do the shared D03/D04 historical documentation-input discrepancy and the disclosed unmeasured deployment qualifications. See the [provenance ledger](reproducibility.md#provenance-exceptions). Documentation updates neither change those hashes
 nor convert accepted qualifications into passed checks.
 
 The [Academy](academy/README.md) explains all 39 chapters. The later D03/D04 reports and museum room are separate from the October N36/Zenodo snapshot. Their ten real-damage cases provide bounded supplementary observations, not proof that controlled benchmark rankings generalize to physical deterioration.
