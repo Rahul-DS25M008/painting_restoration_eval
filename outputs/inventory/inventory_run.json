@@ -1,15 +1,15 @@
 {
   "run_schema_version": "inventory_run.v1",
   "inventory_schema_version": "project_file_inventory.v1",
-  "inventory_run_id": "inventory_20261222T145625Z_4decb1a7",
+  "inventory_run_id": "inventory_20261222T150733Z_c1ae91e2",
   "status": "completed",
-  "generated_at_utc": "2026-12-22T14:56:25.709623Z",
-  "completed_at_utc": "2026-12-22T15:03:24.216187Z",
-  "duration_seconds": 418.761,
+  "generated_at_utc": "2026-12-22T15:07:33.251633Z",
+  "completed_at_utc": "2026-12-22T15:12:51.617862Z",
+  "duration_seconds": 318.574,
   "repository_root": "D:\\Masters\\FH\\Thesis\\painting-restoration-eval",
   "inventory_relative_path": "outputs/inventory/project_file_inventory.csv",
-  "inventory_sha256": "485a4564e68967a5044f4cd0a1c9327467332dff16a159c95784f1f34ef2eb39",
-  "inventory_size_bytes": 80690593,
+  "inventory_sha256": "38b5a6037574aa9587a63f58c541e98582219b2a3b93f2b57fb5e9847f6109a7",
+  "inventory_size_bytes": 80690595,
   "hash_configuration": {
     "mode": "partial",
     "algorithm": "sha256_first_n_bytes",
@@ -18,9 +18,9 @@
   "incremental_reuse": {
     "enabled": true,
     "cache_status": "verified",
-    "source_run_id": "inventory_20261222T140924Z_c8602b3c",
-    "reused_file_count": 156581,
-    "inspected_file_count": 33
+    "source_run_id": "inventory_20261222T145625Z_4decb1a7",
+    "reused_file_count": 156613,
+    "inspected_file_count": 1
   },
   "scan_configuration": {
     "skipped_directory_names": [
@@ -49,7 +49,7 @@
   },
   "summary": {
     "file_count": 156614,
-    "total_size_bytes": 43876198121,
+    "total_size_bytes": 43876198191,
     "read_error_file_count": 0,
     "read_error_count": 0,
     "counts_by_format": {
