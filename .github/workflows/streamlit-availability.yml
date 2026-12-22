@@ -2,7 +2,7 @@ name: Streamlit availability check
 
 on:
   # Cloudflare Cron dispatches this workflow; manual runs remain available.
-  # Setup and schedule maintenance: tools/streamlit_scheduler/README.md.
+  # Setup and schedule maintenance: docs/reproducibility.md#museum-monitoring.
   workflow_dispatch:
   # Verify watcher changes immediately; recurring dispatch remains Cloudflare-owned.
   push:

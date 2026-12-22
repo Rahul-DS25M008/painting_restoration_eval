@@ -31,7 +31,7 @@ from the licence grant for the author's original contribution.
 Painting-source rights and provenance are recorded in
 data/raw/metadata/metadata_300.csv and
 outputs/01_dataset_verification/data/artworks.csv. Model-specific disclosures
-are recorded in the model cards and docs/model_audit_notes.md. These records
+are recorded in the model cards and docs/study.md#model-selection. These records
 are provenance aids, not a comprehensive legal clearance or a substitute for
 the applicable upstream terms. A software licence does not establish the
 licence for its model weights or training data.
@@ -48,7 +48,7 @@ by, or endorsed by COGNOSPHERE or HoYoverse. This notice does not assign rights
 in the author's original software or research to those entities.
 
 General policy guidance referred to by Genshin Impact support is documented
-in docs/zenodo_publication.md. It is not project-specific permission, an
+in docs/reproducibility.md#image-credits-and-reuse. It is not project-specific permission, an
 additional sublicence, or blanket redistribution clearance. These elements
 remain excluded from the MIT/CC BY grants, including when embedded in images,
 screenshots or videos. Other franchises retain their separate rights.

@@ -51,3 +51,36 @@ class DocumentationTests(unittest.TestCase):
         source = (ROOT / "docs/academy/source.html").read_text(encoding="utf-8")
         for guide in set(re.findall(r"docs/[\w./-]+\.md\b", source)):
             self.assertTrue((ROOT / guide).is_file(), guide)
+
+    def test_retired_inputs_are_recoverable(self):
+        from tools import study_documents as history
+        names = history.retired(ROOT)
+        self.assertEqual(len(names), 70)
+        self.assertFalse(names & history.KEEP)
+        self.assertEqual(len(history.governing_contracts(ROOT)), 5)
+        for directory in ("config/evaluation", "config/datasets", "config/experiments"):
+            for config in (ROOT / directory).glob("*.yaml"):
+                for name in re.findall(r"docs/[\w./-]+\.md\b", config.read_text(encoding="utf-8-sig")):
+                    if config.stem in {"dashboard_assets", "supervisor_package"} and name in names:
+                        self.assertTrue(history._original(ROOT, name))
+                    else:
+                        self.assertTrue((ROOT / name).is_file(), (config, name))
+
+    def test_recovery_never_hides_local_edits_or_missing_assets(self):
+        import tempfile
+        from unittest.mock import patch
+        from tools import study_documents as history
+        name = "docs/dashboard_design_finalists/research_archive_steps_1_to_3.md"
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            path = root / name
+            path.parent.mkdir(parents=True)
+            with patch.object(history, "_original", return_value=b"checkpoint") as read:
+                self.assertEqual(history.validation_bytes(root, name), b"checkpoint")
+                path.write_bytes(b"edited")
+                self.assertEqual(history.validation_bytes(root, name), b"edited")
+                for missing in ("docs/study.md", "README.md", "streamlit_app.py",
+                                "streamlit_assets/museum_visit/controller.js", "image.png"):
+                    with self.assertRaises(FileNotFoundError):
+                        history.validation_bytes(root, missing)
+                read.assert_called_once_with(root.resolve(), name)

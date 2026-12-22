@@ -3,9 +3,9 @@ config_version: "1.1.37"
 
 evidence_coverage:
   authority:
-    human_readable_audit: "docs/evidence_dependency_audit.md"
+    human_readable_audit: "docs/study.md"
     implementation_guidelines: "docs/reproducibility.md"
-    notebook_roadmap: "docs/final_notebook_roadmap.md"
+    notebook_roadmap: "docs/study.md"
     inventory_path: "outputs/inventory/project_file_inventory.csv"
     project_paths_path: "outputs/inventory/project_paths.json"
 
@@ -261,8 +261,8 @@ evidence_coverage:
       url: "https://fhtw-painting-restoration.streamlit.app/"
       user_approved_deployment_recorded: true
       principal_pages: 8
-      evidence_note: "docs/evidence_dependency_audit.md"
-      numerical_views_contract: "docs/dashboard_numeric_metrics.md"
+      evidence_note: "docs/study.md"
+      numerical_views_contract: "docs/reproducibility.md"
       candidate_allow_list_producer: "34"
       additional_metric_producers: ["13", "14", "15", "17", "20"]
       candidate_identity_producers: ["11", "12", "22"]
@@ -3053,7 +3053,7 @@ evidence_coverage:
         n36_condition: "Preserve disclosed limitations, acceptance exceptions, post-save notebook-source mismatch and historical scientific records."
         post_save_notebook_source_match: false
         post_save_disposition: "Owner accepted commit without rerunning; execution-time hash retained unchanged."
-        closeout_record: "docs/evidence_dependency_audit.md#n35-controlled-300-closeout--2026-10-01"
+        closeout_record: "docs/reproducibility.md#provenance-exceptions"
         input_package_schema_version: "dashboard_package.v2"
         input_runtime_manifest_schema_version: "dashboard_runtime_manifest.v1"
         input_run_id: "run_1e831de6e27f9ead0147bb30"

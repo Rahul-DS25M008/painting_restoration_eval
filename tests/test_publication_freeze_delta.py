@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import n35_publication_delta as delta
 import n35_room_validation as rooms
+from study_documents import validation_bytes
 
 
 class PublicationFreezeDeltaTests(unittest.TestCase):
@@ -33,7 +34,7 @@ class PublicationFreezeDeltaTests(unittest.TestCase):
         for relative in delta.receipt(ROOT)["files"]:
             with self.subTest(path=relative), self.assertRaisesRegex(ValueError, "Unreviewed"):
                 delta.publication_baseline(
-                    ROOT, relative, (ROOT / relative).read_text(encoding="utf-8") + " "
+                    ROOT, relative, validation_bytes(ROOT, relative).decode("utf-8").replace("\r\n", "\n") + " "
                 )
 
     def test_corrupt_preimage_is_rejected(self):
@@ -42,14 +43,14 @@ class PublicationFreezeDeltaTests(unittest.TestCase):
         receipt["files"][relative]["before_source"] += " "
         with patch.object(delta, "receipt", return_value=receipt):
             with self.assertRaisesRegex(ValueError, "Corrupt"):
-                delta.publication_baseline(ROOT, relative, (ROOT / relative).read_text(encoding="utf-8"))
+                delta.publication_baseline(ROOT, relative, validation_bytes(ROOT, relative).decode("utf-8").replace("\r\n", "\n"))
 
     def test_unlisted_source_is_not_normalized(self):
         self.assertEqual(delta.publication_baseline(ROOT, "unlisted.py", "new source"), "new source")
 
     def test_validation_delta_is_exact_and_does_not_apply_to_app_sources(self):
         relative = "tests/test_model_gallery.py"
-        current = (ROOT / relative).read_text(encoding="utf-8")
+        current = validation_bytes(ROOT, relative).decode("utf-8").replace("\r\n", "\n")
         self.assertNotEqual(delta.validation_baseline(ROOT, relative, current), current)
         with self.assertRaisesRegex(ValueError, "Unreviewed validation delta"):
             delta.validation_baseline(ROOT, relative, current + " ")

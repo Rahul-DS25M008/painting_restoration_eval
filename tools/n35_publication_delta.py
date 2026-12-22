@@ -68,12 +68,13 @@ def physical_room_baseline(root, relative, current):
 
 
 def verify_added_files(root):
+    from study_documents import validation_bytes
     root = Path(root).resolve()
     for relative, expected in receipt(root)["added_files"].items():
         path = (root / relative).resolve()
         if not path.is_relative_to(root):
             raise ValueError("Publication asset outside repository")
-        raw = path.read_bytes()
+        raw = validation_bytes(root, relative)
         if expected["hash_mode"] == "lf_normalized":
             raw = raw.replace(b"\r\n", b"\n")
         elif expected["hash_mode"] != "binary":

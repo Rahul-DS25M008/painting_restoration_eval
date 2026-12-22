@@ -26,9 +26,9 @@ inputs:
   inventory: outputs/inventory/project_file_inventory.csv
   inventory_run: outputs/inventory/inventory_run.json
   project_paths: outputs/inventory/project_paths.json
-  evidence_audit: docs/evidence_dependency_audit.md
+  evidence_audit: docs/study.md
   evidence_coverage: config/evaluation/evidence_coverage.yaml
-  notebook_roadmap: docs/final_notebook_roadmap.md
+  notebook_roadmap: docs/study.md
   implementation_guidelines: docs/reproducibility.md
   helper_source: src/restoration_eval/real_damage_restoration.py
   preparation_tests: tests/test_real_damage_restoration.py

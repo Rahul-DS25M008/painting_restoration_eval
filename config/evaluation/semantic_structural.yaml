@@ -51,7 +51,7 @@ semantic_structural:
     explanation_map_manifest_path: "outputs/19_uncertainty_and_spatial_explanation_maps/manifests/map_images.csv"
     explanation_run_manifest_path: "outputs/19_uncertainty_and_spatial_explanation_maps/manifests/run_manifest.json"
     implementation_guidelines_path: "docs/reproducibility.md"
-    notebook_roadmap_path: "docs/final_notebook_roadmap.md"
+    notebook_roadmap_path: "docs/study.md"
 
   output:
     root: "outputs/20_semantic_and_structural_consistency"
