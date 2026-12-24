@@ -36,9 +36,6 @@ outputs/logs/
 
 docs/proposal/Rahul_Thesis_Proposal_Old.docx
 
-# Local thesis-writing exercise; intentionally not part of the pipeline record.
-/docs/thesis/
-
 # Supervisor-meeting materials. Keep editable sources and assets local,
 # but version the historical and current self-contained PDF guides.
 docs/supervisor/*
